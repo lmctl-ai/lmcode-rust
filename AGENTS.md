@@ -4,6 +4,14 @@
 
 Start with `durable-memory/index.md` for design notes, decisions, gotchas and open items.
 
+## Relationships
+
+```repo-map
+repo: lmctl-ai/lmcode-rust
+depends_on: lmctl-ai/lmcode, lmctl-ai/lmcode-cpp
+dependents: lmctl-ai/lmclean, lmctl-ai/lmcode-rust-sample, lmctl-ai/lmprobe, lmctlhq/lmpdf
+```
+
 ## Build and test
 
 - `cargo test --workspace` for library and conformance checks.
