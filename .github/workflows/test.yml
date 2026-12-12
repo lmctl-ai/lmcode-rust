@@ -21,12 +21,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - {os: ubuntu-24.04, label: linux-x64, ext: ''}
-          - {os: ubuntu-24.04-arm, label: linux-arm64, ext: ''}
-          - {os: macos-15, label: macos-arm64, ext: ''}
-          - {os: macos-15-intel, label: macos-x64, ext: ''}
-          - {os: windows-2022, label: windows-x64, ext: '.exe'}
+        # macos-15-intel is scarce and slow: only a manual dispatch runs it
+        include: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '[{"os":"ubuntu-24.04","label":"linux-x64","ext":""},{"os":"ubuntu-24.04-arm","label":"linux-arm64","ext":""},{"os":"macos-15","label":"macos-arm64","ext":""},{"os":"macos-15-intel","label":"macos-x64","ext":""},{"os":"windows-2022","label":"windows-x64","ext":".exe"}]' || '[{"os":"ubuntu-24.04","label":"linux-x64","ext":""},{"os":"ubuntu-24.04-arm","label":"linux-arm64","ext":""},{"os":"macos-15","label":"macos-arm64","ext":""},{"os":"windows-2022","label":"windows-x64","ext":".exe"}]') }}
     runs-on: ${{ matrix.os }}
     defaults:
       run:
